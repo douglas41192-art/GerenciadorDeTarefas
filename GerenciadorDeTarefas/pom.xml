@@ -1,0 +1,175 @@
+<project
+        xmlns="http://maven.apache.org/POM/4.0.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- Declaração do elemento raiz <project> com os namespaces XML para validação do arquivo pom.xml -->
+
+
+<modelVersion>4.0.0</modelVersion>
+        <!-- Versão do modelo POM usado pelo Maven -->
+
+<parent>
+<groupId>org.springframework.boot</groupId>
+<!-- Identifica o grupo do projeto pai, aqui o starter parent do spring boot -->
+
+<artifactId>spring-boot-starter-parent</artifactId>
+<!-- Artefato principal pai que provê configurações e versões padrão para o projeto -->
+
+<version>3.5.7</version>
+<!-- Versão do starter parent do Spring Boot usada pelo projeto -->
+
+<relativePath/> <!-- busca automático do parent no repositório Maven -->
+</parent>
+
+<groupId>com.example</groupId>
+        <!-- Grupo do seu projeto, usado para identificar o pacote no repositório Maven -->
+
+<artifactId>GerenciadorDeTarefas</artifactId>
+        <!-- Nome do artefato gerado, geralmente o nome do projeto -->
+
+<version>0.0.1-SNAPSHOT</version>
+        <!-- Versão do projeto, SNAPSHOT marca que está em desenvolvimento -->
+
+<name>demo</name>
+        <!-- Nome legível do projeto -->
+
+<description>Demo project for Spring Boot</description>
+        <!-- Descrição curta do propósito do projeto -->
+
+<licenses>
+<license/>
+<!-- Espaço reservado para informações de licença -->
+</licenses>
+
+<developers>
+<developer/>
+<!-- Espaço reservado para informações dos desenvolvedores -->
+</developers>
+
+<scm>
+<connection/>
+<developerConnection/>
+<tag/>
+<url/>
+<!-- Configurações opcionais para gerenciamento de controle de versão -->
+</scm>
+
+<properties>
+<java.version>21</java.version>
+<!-- Define a versão do Java usada para compilação -->
+</properties>
+
+<dependencies>
+<!-- Lista de dependências que seu projeto precisa -->
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+    <!-- Ativação de monitoramento e métricas -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+    <!-- Configuração para trabalhar com bancos de dados via JPA -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+    <!-- Segurança e autenticação no projeto -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+    <!-- Serviços web como REST APIs -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-devtools</artifactId>
+    <scope>runtime</scope>
+    <optional>true</optional>
+    <!-- Facilita o desenvolvimento, recarregamento automático -->
+</dependency>
+
+<dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <scope>runtime</scope>
+    <!-- Driver para conexão com o banco PostgreSQL -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-test</artifactId>
+    <scope>test</scope>
+    <!-- Dependências para facilitar testes automatizados -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-test</artifactId>
+    <scope>test</scope>
+    <!-- Ferramentas para testes focados em segurança -->
+</dependency>
+
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.8.14</version>
+    <!-- Documentação REST via Swagger/OpenAPI -->
+</dependency>
+
+<dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-lang3</artifactId>
+    <version>3.18.0</version>
+    <!-- Biblioteca com utilitários para manipulação de strings, datas etc. -->
+</dependency>
+
+<dependency>
+    <groupId>com.sendgrid</groupId>
+    <artifactId>sendgrid-java</artifactId>
+    <version>4.10.2</version>
+    <!-- Cliente para envio de emails via API SendGrid -->
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    <!-- Template engine Thymeleaf para renderizar HTML -->
+</dependency>
+    <dependency>
+        <groupId>org.modelmapper</groupId>
+        <artifactId>modelmapper</artifactId>
+        <version>3.1.0</version>
+    </dependency>
+
+</dependencies>
+
+<build>
+<plugins>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+            <source>21</source>
+            <!-- Define a versão do Java usada para compilar o código fonte -->
+            <target>21</target>
+            <compilerArgs>--enable-preview</compilerArgs>
+            <!-- Define a versão do bytecode gerado -->
+        </configuration>
+    </plugin>
+
+    <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <!-- Plugin que torna possível empacotar e rodar uma aplicação Spring Boot via Maven -->
+    </plugin>
+</plugins>
+</build>
+</project>

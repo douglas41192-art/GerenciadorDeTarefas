@@ -1,0 +1,71 @@
+<!-- src/main/resources/templates/login.html -->
+<!DOCTYPE html>
+<!-- Define o tipo do documento HTML5 padrão -->
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Define o idioma da página (pt-br para português do Brasil)
+  e declara o namespace 'th' necessário para usar os atributos do Thymeleaf
+  como th:if, th:text, etc.
+-->
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres da página para UTF-8 -->
+    <title>Login</title>
+    <!-- Título da página, exibido na aba do navegador -->
+</head>
+<body>
+<h2>Login</h2>
+<!-- Cabeçalho para identificar a página -->
+
+<form action="/login" method="post">
+    <!--
+      Formulário HTML que envia uma requisição POST para o endpoint /login,
+      ponto onde o Spring Security vai processar a autenticação.
+    -->
+    <label for="username">Usuário:</label>
+    <!-- Label associada ao campo usuário -->
+    <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+    <!-- Campo de input do tipo texto para o nome do usuário.
+      - "name" deve ser exatamente 'username' para o Spring Security
+      identificar automaticamente.
+      - "autocomplete" ajuda o navegador a preencher automaticamente.
+      - "required" evita que o formulário seja enviado vazio.
+      - "autofocus" foca automaticamente neste campo ao abrir a página.
+    -->
+
+    <br><br>
+    <!-- Quebras de linha para espaçamento visual -->
+
+    <label for="password">Senha:</label>
+    <!-- Label para o campo senha -->
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <!-- Campo input para senha.
+      - "name" deve ser exatamente 'password' para o Spring Security.
+      - "autocomplete" ajuda o navegador a preencher automaticamente.
+      - Campo obrigatório.
+    -->
+
+    <br><br>
+    <button type="submit">Entrar</button>
+    <!-- Botão para enviar o formulário -->
+</form>
+
+<div style="color: red;">
+    <!--
+      Área para exibir mensagens de erro ou logout. Esse bloco depende do Thymeleaf
+      para controlar a visibilidade com base nos parâmetros da URL.
+    -->
+    <p th:if="${param.error}">Erro: Usuário ou senha inválidos.</p>
+    <!--
+      Se a URL tiver o parâmetro 'error', essa mensagem será exibida.
+      Exemplo: /login?error
+    -->
+    <p th:if="${param.logout}">Você saiu com sucesso.</p>
+    <!--
+      Se a URL tiver o parâmetro 'logout', essa mensagem será exibida.
+      Exemplo: /login?logout
+    -->
+</div>
+</body>
+</html>
+
